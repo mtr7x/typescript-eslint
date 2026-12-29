@@ -19,7 +19,11 @@ const DEFINITION_EXTENSIONS = [
  * Check if the context file name is *.d.ts or *.d.tsx
  */
 export function isDefinitionFile(fileName: string): boolean {
-  const lowerFileName = fileName.toLowerCase();
+  const lastSeparator = Math.max(
+    fileName.lastIndexOf('/'),
+    fileName.lastIndexOf('\\'),
+  );
+  const lowerFileName = fileName.slice(lastSeparator + 1).toLowerCase();
   for (const definitionExt of DEFINITION_EXTENSIONS) {
     if (lowerFileName.endsWith(definitionExt)) {
       return true;

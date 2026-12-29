@@ -12,6 +12,7 @@ describe(misc.isDefinitionFile, () => {
     ['styles.d.css.ts'],
     ['component.d.vue.ts'],
     ['env.d.node.ts'],
+    ['my.d.folder/styles.d.css.ts'],
   ] as const)(
     'returns true for arbitrary extension definition file: %s',
     ([filename], { expect }) => {
@@ -24,6 +25,9 @@ describe(misc.isDefinitionFile, () => {
     ['app.tsx'],
     ['styles.css.ts'],
     ['vite.config.ts'],
+    ['/Users/a.d.smith/project/index.ts'],
+    ['my.d.folder/index.ts'],
+    ['my.d.folder\\index.ts'],
   ] as const)(
     'returns false for non definition file: %s',
     ([filename], { expect }) => {
